@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#90d3ff">
+  <title>Relation sheep —&nbsp;cozy game</title>
+  <meta name="description" content="Устройте дождик, соберите овечек и поиграйте с корги на живой полянке Relation Sheep.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Relation sheep —&nbsp;cozy game">
+  <meta property="og:description" content="Устройте дождик, соберите овечек и поиграйте с корги на живой полянке Relation Sheep.">
+  <meta property="og:image" content="https://mooneelab.com/relationsheep/assets/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="Овечка и цыплёнок на голубом фоне">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:image" content="https://mooneelab.com/relationsheep/assets/share.png">
+  <meta name="twitter:image:alt" content="Овечка и цыплёнок на голубом фоне">
+  <link rel="apple-touch-icon" href="assets/share.png">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="canonical" href="https://mooneelab.com/relationsheep/">
+  <meta property="og:url" content="https://mooneelab.com/relationsheep/">
+  <meta property="og:site_name" content="mooneelab">
+</head>
+<body>
+  <img id="sky" src="assets/launch-sky.webp" alt="">
+  <canvas id="world" aria-label="Интерактивная поляна. Нажмите на облако, чтобы пошёл дождь, или перетащите его на траву."></canvas>
+  <div id="shade" hidden></div>
+  <header>
+    <h1 aria-label="Relation Sheep">
+      <img src="assets/logo-poster.webp" width="1260" height="810" alt="Relation Sheep">
+      <canvas id="logo" width="1260" height="810" hidden aria-hidden="true"></canvas>
+    </h1>
+  </header>
+  <div id="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.9" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg><span>Нажмите на облако, чтобы пошёл дождь</span></div>
+  <div class="audio-controls">
+    <button id="effects" type="button" aria-label="Звуки игры" aria-pressed="true">
+      <i></i>
+    </button>
+    <button id="music" type="button" aria-label="Музыка" aria-pressed="true">
+      <i></i>
+    </button>
+  </div>
+  <div class="settings-controls">
+    <a id="privacy" href="privacy/index.html" aria-label="Конфиденциальность">
+      <i></i>
+    </a>
+    <button id="language" type="button" aria-label="Язык" aria-controls="languages" aria-expanded="false">
+      <i></i><span>RU</span>
+    </button>
+    <div id="languages" class="panel" hidden>
+      <button type="button" lang="ru">Русский</button>
+      <button type="button" lang="en">English</button>
+      <div id="version"></div>
+    </div>
+  </div>
+  <footer><span>mooneelab</span><a id="policy" href="privacy/index.html">Конфиденциальность</a><a href="mailto:support@mooneelab.com">support@mooneelab.com</a></footer>
+  <script src="assets/meadow.min.js"></script>
+</body>
+</html>
