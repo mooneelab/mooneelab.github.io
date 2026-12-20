@@ -24,3 +24,8 @@ details,footer{border-top:1px solid #cfdfd8;padding:22px 0}
 summary{cursor:pointer}
 footer{padding-bottom:max(40px,env(safe-area-inset-bottom))}
 @media(max-width:500px){body{font-size:16px}.lead{padding:16px 18px}nav{padding-bottom:24px}}
+@media(max-width:600px){
+  summary{font-size:clamp(17px,5.3vw,21px);text-wrap:wrap}
+  summary>span{display:block;margin:5px 0 0 1.05em;color:#436077;font-size:1rem;letter-spacing:normal}
+  summary>span>span{display:none}
+}
