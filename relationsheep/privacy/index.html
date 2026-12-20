@@ -7,13 +7,26 @@
   <meta name="description" content="Что хранит Relation Sheep, как работает синхронизация и как управлять своими данными.">
   <link rel="canonical" href="https://mooneelab.com/relationsheep/privacy/">
   <link rel="icon" href="../assets/icon.png">
+  <link rel="stylesheet" href="../assets/controls.css">
   <link rel="stylesheet" href="../assets/privacy.css">
 </head>
 <body>
+<div id="shade" hidden></div>
+<nav>
+  <a class="home" href="../index.html"><img width="40" height="40" src="../assets/icon.png" alt="">Relation Sheep</a>
+  <div class="settings-controls">
+    <button id="language" type="button" aria-label="Язык" aria-controls="languages" aria-expanded="false">
+      <i></i><span>RU</span>
+    </button>
+    <div id="languages" class="panel" hidden>
+      <button type="button" lang="ru">Русский</button>
+      <button type="button" lang="en">English</button>
+      <div id="version"></div>
+    </div>
+  </div>
+</nav>
 <article id="ru" lang="ru">
-<nav><a href="../index.html">← К игре</a><a href="#en" lang="en">English</a></nav>
 <main>
-<header><img width="66" height="66" src="../assets/icon.png" alt=""><div><strong>Relation Sheep</strong><br>mooneelab</div></header>
 <h1>Политика конфиденциальности</h1>
 <p class="date">Сайт и приложения для iOS и Android · 21 декабря 2026 г.</p>
 <p class="lead">Для мобильной игры не нужны регистрация и интернет. В игре нет рекламы, отслеживания и сторонней аналитики. Прогресс хранится на устройстве. В зависимости от платформы и настроек он может сохраняться и в облаке.</p>
@@ -52,12 +65,10 @@
 <section><h2>Поддержка</h2><p><a href="mailto:support@mooneelab.com">support@mooneelab.com</a></p></section>
 <section><h2>Изменения условий</h2><p>mooneelab может в одностороннем порядке изменять собственные условия в пределах, допускаемых законом. Новую редакцию и дату вступления в силу мы опубликуем здесь. О существенных изменениях сообщим заранее. Это положение не изменяет условия Google Play и не ограничивает обязательные права потребителей.</p></section>
 </details>
-<footer><a href="../index.html">← К игре</a><a href="mailto:support@mooneelab.com">support@mooneelab.com</a></footer>
+<footer><a class="home" href="../index.html"><img width="40" height="40" src="../assets/icon.png" alt="">Relation Sheep</a><a href="mailto:support@mooneelab.com">support@mooneelab.com</a></footer>
 </main></article>
 <article id="en" lang="en">
-<nav><a href="../index.html">← Back to game</a><a href="#ru" lang="ru">Русский</a></nav>
 <main>
-<header><img width="66" height="66" src="../assets/icon.png" alt=""><div><strong>Relation Sheep</strong><br>mooneelab</div></header>
 <h1>Privacy policy</h1>
 <p class="date">Website, iOS and Android · December 21, 2026</p>
 <p class="lead">You can play the mobile game offline without signing up. The game has no ads, tracking or third-party analytics. Progress is stored on your device. It can also be saved in the cloud depending on your platform and settings.</p>
@@ -96,15 +107,39 @@
 <section><h2>Support</h2><p><a href="mailto:support@mooneelab.com">support@mooneelab.com</a></p></section>
 <section><h2>Changes to these terms</h2><p>mooneelab may unilaterally change its own terms to the extent permitted by law. We will publish the revised terms and effective date here, with advance notice of material changes. This provision does not amend Google Play’s terms or limit mandatory consumer rights.</p></section>
 </details>
-<footer><a href="../index.html">← Back to game</a><a href="mailto:support@mooneelab.com">support@mooneelab.com</a></footer>
+<footer><a class="home" href="../index.html"><img width="40" height="40" src="../assets/icon.png" alt="">Relation Sheep</a><a href="mailto:support@mooneelab.com">support@mooneelab.com</a></footer>
 </main></article>
+<script src="../assets/language.js"></script>
 <script>
-function updateLanguage(){
-  document.documentElement.lang=location.hash==='#en'?'en':'ru';
-  document.title=(document.documentElement.lang==='en'?'Privacy':'Конфиденциальность')+' · Relation Sheep · mooneelab';
+const key='relation-sheep.zen';
+const language=document.getElementById('language');
+function preferences(){
+  try{return JSON.parse(localStorage.getItem(key)) || {};}catch{return {};}
 }
-addEventListener('hashchange',updateLanguage);
-updateLanguage();
-if(location.protocol!=='file:')document.querySelectorAll('a[href="../index.html"]').forEach(link=>link.href='../');
+function render(lang){
+  document.documentElement.lang=lang;
+  const en=lang==='en';
+  document.title=(en?'Privacy':'Конфиденциальность')+' · Relation Sheep · mooneelab';
+  language.title=en?'Language':'Язык';
+  language.setAttribute('aria-label',language.title);
+  language.querySelector('span').textContent=lang.toUpperCase();
+  document.querySelectorAll('#languages button').forEach(b=>b.setAttribute('aria-current',b.lang===lang));
+  document.getElementById('version').textContent=(en?'Version':'Версия')+' '+webRelease.version+' ('+webRelease.build+')';
+  document.querySelectorAll('.home').forEach(a=>{
+    a.setAttribute('aria-label',en?'Relation Sheep — Home':'Relation Sheep — Домой');
+    if(location.protocol!=='file:')a.href='../';
+  });
+}
+function readLanguage(){
+  const lang=location.hash.slice(1)||preferences().language;
+  render(lang==='en'?'en':'ru');
+}
+attachLanguageMenu(lang=>{
+  try{localStorage.setItem(key,JSON.stringify({...preferences(),language:lang}));}catch{}
+  history.replaceState(null,'','#'+lang);
+  render(lang);
+});
+addEventListener('hashchange',readLanguage);
+readLanguage();
 </script>
 </body></html>
