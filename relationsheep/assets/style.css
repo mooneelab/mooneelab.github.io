@@ -86,16 +86,6 @@ button:focus-visible,#privacy:focus-visible {outline:3px solid #247ac3;outline-o
   @keyframes open-languages {from {opacity:0;transform:translateY(8px)}}
 }
 
-footer {position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 18px;font:550 13px/1.5 system-ui;color:#254937;padding:18px 8px max(6px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#f5ffddcc);pointer-events:none}
-footer span {font-weight:800;letter-spacing:-.03em}
-footer a {color:inherit;text-underline-offset:3px;pointer-events:auto;padding:6px 0}
-#hint {bottom:calc(54px + env(safe-area-inset-bottom))}
-@media(max-width:540px){footer {font-size:11px;gap:0 12px} footer span {display:none}}
-@media(max-width:380px){
-  footer {flex-direction:column;font-size:12px}
-  footer a {padding:3px 0}
-  #hint {bottom:calc(65px + env(safe-area-inset-bottom))}
-}
 #effects i{--on:url(effects.png);--off:url(effects-off.png)}
 #music i{--on:url(music.png);--off:url(music-off.png)}
 #privacy i{--on:url(privacy.png)}
