@@ -30,11 +30,6 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom))}
   summary>span{display:block;margin:5px 0 0 1.05em;color:#436077;font-size:1rem;letter-spacing:normal}
   summary>span>span{display:none}
 }
-#support{display:none;max-width:708px;margin:26px auto;padding:24px;border-radius:24px;background:#fffef6;border:1px solid #e6ecda;scroll-margin-top:115px}
-#support:target{display:block}
-html[lang=ru] #support [lang=en],html[lang=en] #support [lang=ru]{display:none}
-#support .contact{display:inline-block;font-size:1.15em;font-weight:700;margin:4px 0 14px}
-#support p:last-of-type,#support p[lang=ru]{font-size:.95em}
 section ul{padding-inline-start:1.25em}
 section li{margin-bottom:12px}
-@media(max-width:780px){#support{margin:22px clamp(16px,5vw,36px);padding:18px}}
+.support{scroll-margin-top:24px}
