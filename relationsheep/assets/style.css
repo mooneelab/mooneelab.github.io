@@ -25,3 +25,7 @@ h1 img,#logo {width:116.666667%;height:auto;position:absolute;left:-8.333333%;to
   header {--title-width:min(36vh,35vw)}
 }
 @media(prefers-reduced-motion:reduce){a {transition:none}}
+
+#lesson {--side:clamp(44px,38px + 1.25vw,56px);position:fixed;right:max(12px,env(safe-area-inset-right),2vw);bottom:max(16px,env(safe-area-inset-bottom));background:#f6fbfff2;color:#254469;box-shadow:0 3px 0 #34698e26,0 5px 16px #41678916}
+#lesson[hidden],#lesson[data-active=true] use,#lesson[data-active=false] path {display:none}
+#shade:not([hidden]) ~ #lesson {visibility:hidden}
