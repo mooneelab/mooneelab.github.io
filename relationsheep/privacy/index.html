@@ -125,13 +125,9 @@
 </details>
 <footer><a class="home" href="../index.html"><img width="40" height="40" src="../assets/icon.png" alt="">Relation sheep</a><a href="mailto:support@mooneelab.com">support@mooneelab.com</a></footer>
 </main></article>
-<script src="../assets/language.js"></script>
+<script src="../assets/language.js?v=locale1"></script>
 <script>
-const key='relation-sheep.zen';
 const language=document.getElementById('language');
-function preferences(){
-  try{return JSON.parse(localStorage.getItem(key)) || {};}catch{return {};}
-}
 let currentLanguage;
 function render(lang){
   const support=document.querySelector('#'+lang+' .support');
@@ -157,12 +153,12 @@ function render(lang){
 }
 function readLanguage(){
   const target=location.hash.slice(1);
-  const preferred=preferences().language || (navigator.language.startsWith('ru')?'ru':'en');
-  const lang=target==='support' ? currentLanguage || preferred : target || preferred;
-  render(lang==='en'?'en':'ru');
+  if(target==='ru'||target==='en')return render(target);
+  if(target==='support' && currentLanguage)return render(currentLanguage);
+  render(meadowPreferences.language());
 }
 attachLanguageMenu(lang=>{
-  try{localStorage.setItem(key,JSON.stringify({...preferences(),language:lang}));}catch{}
+  meadowPreferences.save({language:lang});
   if(location.hash!=='#support')history.replaceState(null,'','#'+lang);
   render(lang);
 });

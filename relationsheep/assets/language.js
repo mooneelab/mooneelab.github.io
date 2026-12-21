@@ -1,4 +1,23 @@
 window.webRelease = Object.freeze({version:'1.0.1', build:6});
+
+const meadowPreferences = (() => {
+  const key = 'relation-sheep.zen';
+  function read() {
+    try { return JSON.parse(localStorage.getItem(key)) || {}; }
+    catch { return {}; }
+  }
+  function save(changes) {
+    try { localStorage.setItem(key, JSON.stringify({...read(), ...changes})); }
+    catch {} // Language selection still works without persistent storage.
+  }
+  function language() {
+    const saved = read().language;
+    if (saved === 'en' || saved === 'ru') return saved;
+    return /^ru(-|$)/i.test(navigator.language) ? 'ru' : 'en';
+  }
+  return {read, save, language};
+})();
+
 function attachLanguageMenu(select) {
   const $ = id => document.getElementById(id);
   const panel=$('languages');
