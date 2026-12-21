@@ -19,7 +19,7 @@
   <meta name="twitter:image:alt" content="Овечка и цыплёнок на голубом фоне">
   <link rel="apple-touch-icon" href="assets/share.png">
   <link rel="icon" href="assets/icon.png">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v=guide1">
   <link rel="canonical" href="https://mooneelab.com/relationsheep/">
   <meta property="og:url" content="https://mooneelab.com/relationsheep/">
   <meta property="og:site_name" content="mooneelab">
@@ -35,7 +35,21 @@
       <canvas id="logo" width="1260" height="810" hidden aria-hidden="true"></canvas>
     </h1>
   </header>
-  <div id="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.9" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg><span>Нажмите на облако, чтобы пошёл дождь</span></div>
+  <div id="hint" hidden aria-hidden="true">
+    <svg width="1" height="1" fill="none" stroke="#fffef3" stroke-linejoin="round" stroke-linecap="round">
+      <defs>
+        <path id="finger" d="M-5.6 26V0C-5.6-7.9 5.6-7.9 5.6 0V14.5C8.6 10.8 15.6 12.5 15.6 18.3C18.6 14.6 25.6 16.3 25.6 22.1V23.1C28.6 19.4 35.6 21.1 35.6 26.9C36.4 38 34 45 28.2 51.6Q26.7 54 23.4 54H7C0 54-9.2 40-16.9 30.3C-22.1 24.7-16.5 18.3-10.9 21.9ZM5.6 14.5v5.1M15.6 18.3v5.1M25.6 23.1v5.1"/>
+      </defs>
+      <g id="tap-ring">
+        <circle r="11" stroke="#22384c" stroke-opacity=".5" stroke-width="3.6"/>
+        <circle r="11" stroke-width="1.75"/>
+      </g>
+      <g id="tap-hand">
+        <use href="#finger" stroke="#22384c" stroke-opacity=".5" stroke-width="4.4"/>
+        <use href="#finger" stroke-width="2.55" fill="#fffef3" fill-opacity=".34"/>
+      </g>
+    </svg>
+  </div>
   <div class="audio-controls">
     <button id="effects" type="button" aria-label="Звуки игры" aria-pressed="true">
       <i></i>
@@ -58,6 +72,6 @@
     </div>
   </div>
   <script src="assets/language.js?v=locale1"></script>
-  <script src="assets/meadow.min.js?v=ink1"></script>
+  <script src="assets/meadow.min.js?v=guide1"></script>
 </body>
 </html>

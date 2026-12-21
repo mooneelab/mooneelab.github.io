@@ -15,13 +15,13 @@ header {
 h1 {margin:0 auto;width:var(--title-width);position:relative;aspect-ratio:360/155}
 
 h1 img,#logo {width:116.666667%;height:auto;position:absolute;left:-8.333333%;top:-72.903226%}
-#hint {pointer-events:none;position:fixed;left:50%;bottom:max(2.7vh,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:#fffef0df;border-radius:42px;padding:10px 17px;color:#395945;font-size:clamp(11px,1.6vh,15px);font-weight:600;white-space:nowrap;box-shadow:0 2px 6px #506c3420;transition:opacity .5s}
-#hint svg {width:1.4em}
+#hint {pointer-events:none;position:fixed;left:0;top:0;width:1px;height:1px}
+#hint svg {display:block;overflow:visible}
+#hint[role=alert] {width:100%;height:auto;top:80%;text-align:center;color:#22384c}
 @media(max-aspect-ratio: 1/1) {
   header {--title-width:min(59vw,32vh,420px)}
 }
 @media(max-height:540px) and (orientation:landscape) {
   header {--title-width:min(36vh,35vw)}
-  #hint {display:none}
 }
 @media(prefers-reduced-motion:reduce){a {transition:none}}
