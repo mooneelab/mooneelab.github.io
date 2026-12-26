@@ -23,6 +23,14 @@
   <link rel="canonical" href="https://mooneelab.com/relationsheep/">
   <meta property="og:url" content="https://mooneelab.com/relationsheep/">
   <meta property="og:site_name" content="mooneelab">
+  <style>
+    #analytics-choice {position:fixed;inset:auto 0 max(10px,env(safe-area-inset-bottom));margin:auto;width:min(410px,calc(100% - 24px));padding:12px 16px 10px;box-sizing:border-box;border-radius:22px;background:#f6fbff;color:#203e61;font:500 14px/1.35 system-ui,sans-serif;box-shadow:0 4px 18px #253c652b}
+    #analytics-choice a {color:#185782;text-decoration:underline}
+    #analytics-choice div {display:flex;gap:8px;margin-top:8px}
+    #analytics-choice button {flex:1;background:#dfedfc;height:42px;font-size:15px}
+    #analytics-choice button:hover {background:#d1e6fa}
+    #shade:not([hidden]) ~ #analytics-choice {display:none}
+  </style>
 </head>
 <body>
   <img fetchpriority="high" id="sky" src="assets/launch-sky.webp" alt="">
@@ -165,5 +173,10 @@
   </div>
   <!-- offline-engine -->
   <script src="assets/meadow.min.js?v=104-9"></script>
+  <aside id="analytics-choice" hidden>
+    <span></span> <a href="privacy/"></a>
+    <div><button type="button" value="no"></button><button type="button" value="yes"></button></div>
+  </aside>
+  <script defer src="assets/analytics.js"></script>
 </body>
 </html>
