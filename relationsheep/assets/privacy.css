@@ -33,6 +33,6 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom))}
 section ul{padding-inline-start:1.25em}
 section li{margin-bottom:12px}
 .support{scroll-margin-top:24px}
-.mac-opt-out{display:inline-block;margin:4px 0;padding:11px 18px;border-radius:16px;background:#0f6152;color:white;font-weight:680;line-height:1.35;text-decoration:none}
-.mac-opt-out:hover{background:#08483d}
-.mac-opt-out:focus-visible{outline:3px solid #145381;outline-offset:3px}
+.app-opt-out{display:inline-block;box-sizing:border-box;max-width:100%;overflow-wrap:anywhere;margin:4px 0;padding:11px 18px;border-radius:16px;background:#0f6152;color:white;font-weight:680;line-height:1.35;text-decoration:none}
+.app-opt-out:hover{background:#08483d}
+.app-opt-out:focus-visible{outline:3px solid #145381;outline-offset:3px}
