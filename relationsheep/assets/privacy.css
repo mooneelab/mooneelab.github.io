@@ -37,16 +37,13 @@ section li{margin-bottom:12px}
 .analytics-actions a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;box-sizing:border-box;max-width:100%;overflow-wrap:anywhere;padding:11px 18px;border-radius:16px;background:#0f6152;color:white;font-weight:680;line-height:1.35;text-decoration:none}
 .analytics-actions a:hover{background:#08483d}
 .analytics-actions a:focus-visible{outline:3px solid #145381;outline-offset:3px}
-.mac-notice{margin:22px 0;padding:18px 20px;background:#fff2cf;border-inline-start:5px solid #aa5a11;border-radius:4px 18px 18px 4px;color:#503416}
-.mac-notice p{margin:0}
-.mac-notice+section{margin-top:22px}
-.mac-notice+section h3{margin:22px 0 8px;line-height:1.3}
+.analytics{margin-top:22px}
+.analytics h3{margin:22px 0 8px;line-height:1.3}
 
 /* With scripting disabled a direct language fragment still selects the document. */
 html:not(.localized) article:not(#ru):not(:target),
 html:not(.localized):has(article:target) #ru:not(:target){display:none}
 main{overflow-wrap:anywhere}
-article[dir=rtl] .mac-notice{border-radius:18px 4px 4px 18px}
 :lang(ar) :is(h1,h2,h3,summary),:lang(bn) :is(h1,h2,h3,summary),:lang(hi) :is(h1,h2,h3,summary){line-height:1.45;letter-spacing:normal}
 :lang(ar) a[href^="mailto:"]{direction:ltr;unicode-bidi:isolate}
 #shade{z-index:1}
