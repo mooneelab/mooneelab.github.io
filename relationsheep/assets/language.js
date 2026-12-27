@@ -10,12 +10,19 @@ const meadowPreferences = (() => {
     try { localStorage.setItem(key, JSON.stringify({...read(), ...changes})); }
     catch {} // Language selection still works without persistent storage.
   }
-  function language() {
-    const saved = read().language;
-    if (saved === 'en' || saved === 'ru') return saved;
-    return /^ru(-|$)/i.test(navigator.language) ? 'ru' : 'en';
+  function resolve(tag) {
+    if (!tag) return;
+    try {
+      const locale = new Intl.Locale(tag.replaceAll('_','-'));
+      if (locale.language === 'pt') return 'pt-BR';
+      if (locale.language === 'zh') return locale.maximize().script === 'Hant' ? 'zh-Hant' : 'zh-Hans';
+      if (document.querySelector('#languages button[lang="'+locale.language+'"]')) return locale.language;
+    } catch { /* Invalid language tag. */ }
   }
-  return {read, save, language};
+  function language() {
+    return resolve(read().language) || resolve(navigator.language) || 'en';
+  }
+  return {read, save, resolve, language};
 })();
 
 function attachLanguageMenu(select) {
@@ -27,11 +34,15 @@ function attachLanguageMenu(select) {
     panel.style.transform='';
     $('shade').hidden=$('languages').hidden=!open;
     $('language').setAttribute('aria-expanded',open);
-    if(open) $('languages').querySelector('[aria-current=true]').focus();
+    if(open) {
+      const active=panel.querySelector('[aria-current=true]');
+      active.focus({preventScroll:true});
+      active.parentElement.scrollTop=active.offsetTop-(active.parentElement.clientHeight-active.offsetHeight)/2;
+    }
   }
   // Only the compact bottom sheet is draggable. Keep the title fixed.
   panel.addEventListener('pointerdown',e=>{
-    if(e.target!==panel || !e.isPrimary || getComputedStyle(panel).position!=='fixed')return;
+    if(!e.target.closest(".grip") || !e.isPrimary || getComputedStyle(panel).position!=='fixed')return;
     panel.setPointerCapture(e.pointerId);
     drag={id:e.pointerId,y:e.clientY};
   });

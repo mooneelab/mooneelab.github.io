@@ -122,7 +122,7 @@
       const lang=document.documentElement.lang;
       const copy=labels[lang]||labels.en;
       notice.querySelectorAll('span,a,button').forEach((el,i)=>el.textContent=copy[i]);
-      notice.querySelector('a').href='privacy/#'+(lang==='ru'?'ru':'en');
+      notice.querySelector('a').href='privacy/#'+(Object.hasOwn(labels,lang)?lang:'en');
     }
     new MutationObserver(render).observe(document.documentElement,{attributeFilter:['lang']});
     render();

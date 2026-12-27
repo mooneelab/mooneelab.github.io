@@ -2,7 +2,6 @@
 body{margin:0;color:#233f59;background:#f7fbf4;font:17px/1.6 system-ui,sans-serif}
 body{background:linear-gradient(#98d6ff,#e6f6ff 280px,#f7fbf4 540px)}
 article{scroll-margin-top:140px}
-html[lang=ru] #en,html[lang=en] #ru{display:none}
 nav,main{max-width:780px;margin:auto;padding:0 clamp(16px,5vw,36px)}
 nav,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 nav{padding-top:max(22px,env(safe-area-inset-top));padding-bottom:8px}
@@ -36,7 +35,31 @@ section li{margin-bottom:12px}
 .app-opt-out{display:inline-block;box-sizing:border-box;max-width:100%;overflow-wrap:anywhere;margin:4px 0;padding:11px 18px;border-radius:16px;background:#0f6152;color:white;font-weight:680;line-height:1.35;text-decoration:none}
 .app-opt-out:hover{background:#08483d}
 .app-opt-out:focus-visible{outline:3px solid #145381;outline-offset:3px}
-.mac-notice{margin:22px 0;padding:18px 20px;background:#fff2cf;border-left:5px solid #aa5a11;border-radius:4px 18px 18px 4px;color:#503416}
+.mac-notice{margin:22px 0;padding:18px 20px;background:#fff2cf;border-inline-start:5px solid #aa5a11;border-radius:4px 18px 18px 4px;color:#503416}
 .mac-notice p{margin:0}
 .mac-notice+section{margin-top:22px}
 .mac-notice+section h3{margin:22px 0 8px;line-height:1.3}
+
+/* With scripting disabled a direct language fragment still selects the document. */
+html:not(.localized) article:not(#ru):not(:target),
+html:not(.localized):has(article:target) #ru:not(:target){display:none}
+main{overflow-wrap:anywhere}
+article[dir=rtl] .mac-notice{border-radius:18px 4px 4px 18px}
+:lang(ar) :is(h1,h2,h3,summary),:lang(bn) :is(h1,h2,h3,summary),:lang(hi) :is(h1,h2,h3,summary){line-height:1.45;letter-spacing:normal}
+:lang(ar) a[href^="mailto:"]{direction:ltr;unicode-bidi:isolate}
+#shade{z-index:1}
+nav .settings-controls{z-index:2}
+#languages{inset-inline-start:auto;inset-inline-end:0}
+#languages .choices{position:relative;display:grid;max-height:calc(100vh - 164px);max-height:calc(100dvh - 164px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:4px;gap:3px}
+#languages button{gap:12px;width:100%;height:auto;min-height:44px;white-space:nowrap;margin:0;font-size:16px}
+#languages button:focus-visible{outline-offset:-3px}
+@media(max-width:640px),(max-height:540px){
+  #languages{inset-inline:0;touch-action:auto}
+  #languages::before{display:none}
+  #languages .grip{padding:9px;touch-action:none}
+  #languages .grip::before{content:"";display:block;width:40px;height:4px;margin:auto;border-radius:4px;background:#a5b7cd}
+  #languages .choices{max-height:calc(100vh - 126px);max-height:calc(100dvh - 126px - env(safe-area-inset-bottom))}
+}
+@media(min-width:420px) and (max-width:640px), (min-width:540px) and (max-height:540px){
+  #languages .choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
