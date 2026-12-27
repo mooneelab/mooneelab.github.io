@@ -32,9 +32,11 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom))}
 section ul{padding-inline-start:1.25em}
 section li{margin-bottom:12px}
 .support{scroll-margin-top:24px}
-.app-opt-out{display:inline-block;box-sizing:border-box;max-width:100%;overflow-wrap:anywhere;margin:4px 0;padding:11px 18px;border-radius:16px;background:#0f6152;color:white;font-weight:680;line-height:1.35;text-decoration:none}
-.app-opt-out:hover{background:#08483d}
-.app-opt-out:focus-visible{outline:3px solid #145381;outline-offset:3px}
+.analytics-actions{display:grid;grid-auto-rows:1fr;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+@media(max-width:600px){.analytics-actions{grid-template-columns:1fr}}
+.analytics-actions a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;box-sizing:border-box;max-width:100%;overflow-wrap:anywhere;padding:11px 18px;border-radius:16px;background:#0f6152;color:white;font-weight:680;line-height:1.35;text-decoration:none}
+.analytics-actions a:hover{background:#08483d}
+.analytics-actions a:focus-visible{outline:3px solid #145381;outline-offset:3px}
 .mac-notice{margin:22px 0;padding:18px 20px;background:#fff2cf;border-inline-start:5px solid #aa5a11;border-radius:4px 18px 18px 4px;color:#503416}
 .mac-notice p{margin:0}
 .mac-notice+section{margin-top:22px}
