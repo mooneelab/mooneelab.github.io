@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://mooneelab.com/relationsheep/privacy/">
   <link rel="icon" href="../assets/icon.png">
   <link rel="stylesheet" href="../assets/controls.css">
-  <link rel="stylesheet" href="../assets/privacy.css">
+  <link rel="stylesheet" href="../assets/privacy.css?v=20261227-2">
   <noscript><style>
     html[lang=ru] #en:target { display:block }
     html[lang=ru]:has(#en:target) #ru { display:none }
@@ -32,15 +32,33 @@
 <article id="ru" lang="ru">
 <main>
 <h1>Политика конфиденциальности</h1>
-<p class="date">Сайт и приложения для macOS, iOS и Android · 27 декабря 2026 г.</p>
-<p class="lead">В приложении можно играть без регистрации и интернета. В игре нет рекламы. Прогресс хранится на устройстве и, в зависимости от платформы и настроек, может сохраняться в облаке.</p>
+<p class="date">Сайт и приложения для macOS, iOS, iPadOS и Android · Редакция от 27 декабря 2026 г., 16:12 МСК</p>
+<aside class="mac-notice" aria-labelledby="mac-ru">
+<h2 id="mac-ru">Скоро на Mac · аналитика игры</h2>
+<p>Мы планируем добавить аналитику в одно из следующих обновлений Relation sheep для Mac. Дата запуска пока не назначена. Публикация этого уведомления не включает сбор данных.</p>
+</aside>
 <section><h2>Аналитика в приложении</h2>
-<p>Аналитика доступна в отдельных тестовых сборках. На iPhone, iPad и Android отправка данных в Firebase Analytics и AppMetrica требует отдельного разрешения для каждого сервиса. В тестовых сборках для Mac с подключённой аналитикой сбор включён по умолчанию.</p>
-<p>Чтобы улучшать игру, мы передаём подключённым сервисам сведения о действиях в игре, например о завершении обучения и выборе музыки. Сервисы также получают технические данные об устройстве и сеансе и идентификаторы установки.</p>
 <p>Нажмите ссылку на устройстве, где установлена игра. Дождитесь подтверждения в игре.</p>
 <p><a class="app-opt-out" rel="noreferrer" href="https://links.mooneelab.com/relationsheep/analytics/disable/">Отключить аналитику в приложении на этом устройстве</a></p>
-<p>Выбор действует только на этом устройстве. Он не меняет ваш прогресс и настройки аналитики сайта. Чтобы запросить удаление ранее отправленных данных, <a href="#support">напишите в поддержку</a>.</p>
+<p>Отключение прекращает дальнейший сбор в установленной игре только на этом устройстве. Все функции игры, прогресс, Game Center и iCloud остаются доступны. Настройки аналитики сайта независимы.</p>
+<p>Уже отправленные данные автоматически не удаляются. Чтобы запросить их удаление, <a href="#support">напишите в поддержку</a>.</p>
+<p>В тестовых сборках для Mac с аналитикой сбор включён по умолчанию. В будущей версии для Mac мы планируем включать его по умолчанию только там, где это допускают закон и правила магазина. В версии из Mac App Store и в других случаях, когда нужно предварительное согласие, сбор начнётся только после вашего разрешения.</p>
+<p>На iPhone, iPad и Android отправка данных в Firebase Analytics и AppMetrica требует отдельного разрешения для каждого сервиса.</p>
+<h3>Что мы собираем и зачем</h3>
+<p>Мы используем Firebase Analytics (Google Analytics 4) от Google и AppMetrica от Яндекса, чтобы понимать, какими функциями пользуются игроки, находить проблемы и улучшать игру.</p>
+<ul>
+<li>Игровые действия, например завершение или пропуск обучения, взаимодействие с объектами и выбор музыки. В будущей версии для Mac сюда может добавиться выбор режима.</li>
+<li>Характеристики устройства и операционной системы, версия приложения, начало и продолжительность сеансов, идентификаторы установки приложения.</li>
+<li>Примерное местоположение, которое сервисы могут определить по IP-адресу, и технические данные для диагностики, например сведения об ошибках, если их сбор включён в настройках используемых модулей аналитики.</li>
+</ul>
+<p>Мы не передаём в эти сервисы имя игрока, адрес электронной почты, идентификатор Game Center, содержимое сохранений, баланс искорок, сведения о гардеробе, фотографии и координаты для расчёта рассвета и заката.</p>
+<h3>Хранение аналитики</h3>
+<p><strong>Google Analytics 4.</strong> Для отдельных событий установлен срок 2 месяца, для пользовательских данных — 14 месяцев. С каждым новым событием отсчёт для идентификатора пользователя начинается заново. Данные с истёкшим сроком удаляются при ежемесячной обработке. Эти сроки не распространяются на стандартные сводные отчёты, которые могут оставаться доступными дольше. <a rel="noreferrer" href="https://policies.google.com/privacy?hl=ru">Политика Google</a>.</p>
+<p><strong>AppMetrica.</strong> Мы пока не подтвердили, сколько Яндекс хранит отдельные события и как долго остаётся доступной сводная статистика. <a rel="noreferrer" href="https://yandex.ru/legal/confidential/">Политика Яндекса</a>.</p>
+<h3>Как запросить удаление</h3>
+<p>Напишите на <a href="mailto:support@mooneelab.com">support@mooneelab.com</a>, что хотите удалить данные аналитики Relation sheep. Укажите платформу и примерный период игры. Чтобы найти записи, мы можем уточнить идентификатор установки. Мы сообщим, какие данные удалось найти и что можно удалить. Не отправляйте Apple ID, пароли, коды подтверждения или другие секреты.</p>
 </section>
+<p class="lead">В приложении можно играть без регистрации и интернета. В игре нет рекламы. Прогресс хранится на устройстве и, в зависимости от платформы и настроек, может сохраняться в облаке.</p>
 <section><h2>Кто отвечает за данные</h2><p>Оператор персональных данных игры, сайта и обращений в поддержку — физическое лицо, разработчик Relation sheep. Разработчик работает под названием mooneelab. После публикации игры в App Store имя разработчика можно будет проверить в карточке приложения. По вопросам обработки данных пишите на <a href="mailto:support@mooneelab.com">support@mooneelab.com</a>.</p><p><a href="#support">Связаться с поддержкой</a></p></section>
 <section><h2>Игра в браузере</h2><p>Сайт хранит в браузере язык и настройки звука и музыки. Браузер также запоминает, завершили вы обучение или пропустили его, чтобы не показывать его при следующем посещении. Чтобы сбросить их, удалите данные сайта mooneelab.com в браузере. Веб-игра не сохраняет прогресс и не запрашивает геопозицию.</p>
 <p>С вашего разрешения на странице игры работает <a rel="noreferrer" href="https://developers.cloudflare.com/web-analytics/about/">Cloudflare Web Analytics</a>. Сервис получает технические данные запроса, включая IP-адрес, и измеряет скорость загрузки. Мы видим сводную статистику посещений, стран, источников перехода, устройств и браузеров.</p>
@@ -96,15 +114,33 @@
 <article id="en" lang="en">
 <main>
 <h1>Privacy policy</h1>
-<p class="date">Website, macOS, iOS and Android · December 27, 2026</p>
-<p class="lead">You can play the app offline without signing up. The game has no ads. Progress is stored on your device. It can also be saved in the cloud depending on your platform and settings.</p>
+<p class="date">Website, macOS, iOS, iPadOS and Android · Updated December 27, 2026 at 13:12 UTC</p>
+<aside class="mac-notice" aria-labelledby="mac-en">
+<h2 id="mac-en">Coming to Mac · game analytics</h2>
+<p>We plan to add analytics in a future update to Relation sheep for Mac. We haven’t set a start date. Publishing this notice does not turn on data collection.</p>
+</aside>
 <section><h2>Analytics in the app</h2>
-<p>Some test builds include analytics. On iPhone, iPad and Android, sending data to Firebase Analytics and AppMetrica requires separate permission for each service. Mac test builds that include analytics have it on by default.</p>
-<p>To improve the game, we share actions such as completing the tutorial or choosing music with enabled services. They also receive technical information about your device and session, along with installation identifiers.</p>
 <p>Use this link on the device where the game is installed. Wait for confirmation in the game.</p>
 <p><a class="app-opt-out" rel="noreferrer" href="https://links.mooneelab.com/relationsheep/analytics/disable/">Turn off app analytics on this device</a></p>
-<p>Your choice applies only to this device. It won’t affect your progress or website analytics settings. To request deletion of data already sent, <a href="#support">contact support</a>.</p>
+<p>Turning analytics off stops further collection in the installed game on this device only. All game features, your progress, Game Center and iCloud remain available. Website analytics settings are separate.</p>
+<p>Turning analytics off does not automatically delete data already sent. To request deletion, <a href="#support">contact support</a>.</p>
+<p>Mac test builds that include analytics have it on by default. In the upcoming Mac release, we plan to enable analytics by default only where the law and store rules allow it. In the Mac App Store version and wherever else prior consent is required, collection will start only after you give permission.</p>
+<p>On iPhone, iPad and Android, sending data to Firebase Analytics and AppMetrica requires separate permission for each service.</p>
+<h3>What we collect and why</h3>
+<p>We use Firebase Analytics (Google Analytics 4) from Google and AppMetrica from Yandex to understand which features people use, identify problems and improve the game.</p>
+<ul>
+<li>Game actions such as completing or skipping the tutorial, interacting with objects and choosing music. The upcoming Mac version may also record game mode selection.</li>
+<li>Device and operating system details, app version, session start times and duration, and app installation identifiers.</li>
+<li>Approximate location that the services may infer from your IP address and technical diagnostics, such as error details, when enabled in the analytics components we use.</li>
+</ul>
+<p>We do not send these services your player name, email address, Game Center ID, saved game contents, Sparkles balance, wardrobe information, photos or the coordinates used to calculate sunrise and sunset.</p>
+<h3>How long analytics data is kept</h3>
+<p><strong>Google Analytics 4.</strong> We set retention to 2 months for individual events and 14 months for user data. Each new event restarts the retention period for the user identifier. Google removes expired data during monthly processing. These limits do not apply to standard aggregated reports, which may remain available longer. <a rel="noreferrer" href="https://policies.google.com/privacy?hl=en">Google privacy policy</a>.</p>
+<p><strong>AppMetrica.</strong> We have not yet confirmed how long Yandex keeps individual events or how long aggregated statistics remain available. <a rel="noreferrer" href="https://yandex.com/legal/confidential/">Yandex privacy policy</a>.</p>
+<h3>How to request deletion</h3>
+<p>Email <a href="mailto:support@mooneelab.com">support@mooneelab.com</a> to request deletion of your Relation sheep analytics data. Tell us which platform you used and roughly when you played. We may ask for the app installation identifier to find the records. We’ll explain what we could locate and what can be deleted. Do not send your Apple ID, passwords, verification codes or other secrets.</p>
 </section>
+<p class="lead">You can play the app offline without signing up. The game has no ads. Progress is stored on your device. It can also be saved in the cloud depending on your platform and settings.</p>
 <section><h2>Who handles your data</h2><p>The data controller for the game, website and support requests is the individual developer of Relation sheep, who uses the name mooneelab. Once the game is available on the App Store, you can check the developer’s name in its listing. For privacy questions, email <a href="mailto:support@mooneelab.com">support@mooneelab.com</a>.</p><p><a href="#support">Contact support</a></p></section>
 <section><h2>Playing in your browser</h2><p>The site stores your language, sound and music settings in your browser. Your browser also remembers if you finished or skipped the tutorial so it won’t start automatically on your next visit. To reset them, clear site data for mooneelab.com. The web game does not save progress or request location.</p>
 <p>With your permission, the game page uses <a rel="noreferrer" href="https://developers.cloudflare.com/web-analytics/about/">Cloudflare Web Analytics</a>. It receives technical request data, including your IP address, and measures loading times. We see aggregate reports on visits, countries, referrers, devices and browsers.</p>

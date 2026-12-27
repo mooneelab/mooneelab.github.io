@@ -36,3 +36,7 @@ section li{margin-bottom:12px}
 .app-opt-out{display:inline-block;box-sizing:border-box;max-width:100%;overflow-wrap:anywhere;margin:4px 0;padding:11px 18px;border-radius:16px;background:#0f6152;color:white;font-weight:680;line-height:1.35;text-decoration:none}
 .app-opt-out:hover{background:#08483d}
 .app-opt-out:focus-visible{outline:3px solid #145381;outline-offset:3px}
+.mac-notice{margin:22px 0;padding:18px 20px;background:#fff2cf;border-left:5px solid #aa5a11;border-radius:4px 18px 18px 4px;color:#503416}
+.mac-notice p{margin:0}
+.mac-notice+section{margin-top:22px}
+.mac-notice+section h3{margin:22px 0 8px;line-height:1.3}
