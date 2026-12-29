@@ -1,4 +1,4 @@
-window.webRelease = Object.freeze({version:'1.0.4', build:9});
+window.webRelease = Object.freeze({version:'1.0.5', build:10});
 
 const meadowPreferences = (() => {
   const key = 'relation-sheep.zen';
